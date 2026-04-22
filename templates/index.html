@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChefBot - Assistant Cuisine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .chat-container { height: 70vh; overflow-y: auto; border-radius: 15px; background: white; }
+        .msg-bot { background-color: #e9ecef; border-radius: 15px; padding: 10px 15px; margin-bottom: 10px; max-width: 80%; }
+        .msg-user { background-color: #0d6efd; color: white; border-radius: 15px; padding: 10px 15px; margin-bottom: 10px; max-width: 80%; align-self: flex-end; }
+        .sidebar { background: #fff; border-right: 1px solid #dee2e6; height: 100vh; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
+            <h5 class="text-primary"> ChefBot</h5>
+            <hr>
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2"><a href="#" class="nav-link active">Nouvelle Recette</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link text-dark">Historique</a></li>
+                <li class="nav-item mb-2"><a href="#" class="nav-link text-dark">Favoris</a></li>
+            </ul>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            <div  id="chat-box" class=" d-flex flex-column chat-container p-3 border shadow-sm">
+                <div class="msg-bot">
+                    Bonjour ! Je suis ton assistant cuisine. Qu'est-ce qu'on prépare aujourd'hui ?
+                </div>
+                <div class="msg-user">
+                    Je veux une recette de pâtes rapide.
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="input-message"  placeholder="Posez votre question ici..." aria-label="Message">
+                    <button  id="btn-envoyer" class="btn btn-primary" type="button">Envoyer</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    var bouton = document.getElementById('btn-envoyer');
+    var champTexte = document.getElementById('input-message');
+    var zoneChat = document.getElementById('chat-box');
+
+    bouton.onclick = function() {
+        var message = champTexte.value;
+
+        if (message !== "") {
+            var nouvelleBulle = '<div class="msg-user">' + message + '</div>';
+            zoneChat.innerHTML = zoneChat.innerHTML + nouvelleBulle;
+            champTexte.value = "";
+            zoneChat.scrollTop = zoneChat.scrollHeight;
+        }
+    };
+
+</script>    
+</body>
+</html>
